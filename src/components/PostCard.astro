@@ -1,0 +1,78 @@
+---
+const { post } = Astro.props;
+const rawDate = post.data.pubDate;
+const pubDate = new Date(rawDate);
+const { title, description, image } = post.data;
+const articleUrl = `/blog/${post.slug}`;
+---
+
+<a href={articleUrl} class="post-card">
+    <div class="post-image-container">
+        {/* 🚀 修正 2：使用原生的 <img> 标签 */}
+        <img src={image} alt={title} />
+    </div>
+    <div class="post-content">
+        <h2>{title}</h2>
+        <time
+            >{
+                pubDate.toLocaleDateString("en", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                })
+            }</time
+        >
+        <p>{description}</p>
+        <p class="read-more">Read the full article →</p>
+    </div>
+</a>
+<style>
+    .post-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        text-decoration: none;
+        color: inherit;
+        transition: background-color 0.2s;
+    }
+
+    .post-card:hover {
+        background-color: #f9f9f9;
+    }
+
+    .post-image-container {
+        flex-shrink: 0;
+        width: 200px;
+        height: 150px;
+        overflow: hidden;
+        border-radius: 5px;
+    }
+
+    /* 🎯 确保这里的样式正确应用于 <img> */
+    .post-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .post-content h2 {
+        margin-top: 0;
+        color: #000;
+        font-size: 1.5em;
+    }
+
+    .post-content time {
+        display: block;
+        margin-bottom: 10px;
+        color: #666;
+        font-size: 0.9em;
+    }
+
+    .read-more {
+        color: #0088cc;
+        font-weight: bold;
+    }
+</style>

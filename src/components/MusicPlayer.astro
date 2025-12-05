@@ -1,0 +1,531 @@
+---
+// MusicPlayer.astro
+
+const songs = [
+    {
+        title: "Come closer to me",
+        artist: "Black Panther Band",
+        src: "/src/assets/audio/come.mp3",
+        lyrics: `Close to Me (Kao Jin Wo) - Black Panther\n
+Lyrics by Dou Wei\n
+Music by Wang Wenjie\n
+My eyes are filled with tears\n
+A sincere repentance\n
+The melancholy me in the mirror\n
+Seems to have truly made a mistake\n
+I also don't want to experience\n
+That kind of bitter taste\n
+And who can tell me\n
+What I should do\n
+Often feeling exhausted\n
+Bitter and weary\n
+The thin me in the mirror\n
+Endures unfair torment\n
+I also don't want to experience\n
+That kind of bitter taste\n
+And who can tell me\n
+What I should do\n
+Unwilling to live an ordinary life\n
+Giving up everything would be my mistake\n
+When will I find ease and happiness\n
+When will the loneliness around me disperse\n
+Close to me\n
+Close to me\n
+Comfort me\n
+Understand me\n
+Often feeling exhausted\n
+Bitter and weary\n
+The thin me in the mirror\n
+Endures unfair torment\n
+I also don't want to experience\n
+That kind of bitter taste\n
+And who can tell me\n
+What I should do\n
+My eyes are filled with tears\n
+A sincere repentance\n
+The melancholy me in the mirror\n
+Seems to have truly made a mistake\n
+I also don't want to experience\n
+That kind of bitter taste\n
+And who can tell me\n
+What I should do`,
+        cover: "/assets/images/r1.jpg",
+    },
+    {
+        title: "No Place to Hide",
+        artist: "Black Panther Band",
+        src: "/src/assets/audio/Ashamed.mp3",
+        lyrics: `No Place to Hide - Black Panther Band\n
+Lyrics by Dou Wei\n
+Music by Li Tong\n
+In the crowded sea of people\n
+I see you again\n
+Just as charming, just as beautiful\n
+Slowly relaxing\n
+Slowly approaching\n
+Oh\n
+A little bit of excitement\n
+A little bit of happiness\n
+I can't believe you possess this kind of magic\n
+Making me agitated, making me flustered\n
+Oh\n
+No place to hide\n
+There is nothing that can make me\n
+Stop and stay\n
+Except for you\n
+There is nothing that can make me\n
+Imagine a future\n
+Except for you\n
+In the crowded sea of people\n
+I see you again\n
+Just as charming, just as beautiful\n
+Slowly relaxing\n
+Slowly approaching\n
+Oh\n
+A little bit of excitement\n
+A little bit of happiness\n
+There is nothing that can make me\n
+Stop and stay\n
+Except for you\n
+There is nothing that can make me\n
+Imagine a future\n
+Except for you\n
+Except for you\n
+Except for you`,
+        cover: "/assets/images/h1.jpg",
+    },
+    {
+        title: "Don't bother me.",
+        artist: "Black Panther Band",
+        src: "/src/assets/audio/bother.mp3",
+        lyrics: `Don't Bother Me - Black Panther Band\n
+Lyrics by Dou Wei\n
+Music by Dou Wei\n
+Don't use your disguised smile\n
+To conceal the demon in your heart\n
+Don't let your foolishness\n
+Come and bother me again\n
+Don't tell me you love me anymore\n
+What you love is your own vanity\n
+Don't use your temptation\n
+To bother me again\n
+Don't tell me you love me anymore\n
+What you love is your own vanity\n
+Don't use your temptation\n
+To bother me again\n
+Don't use your disguised smile\n
+To conceal the demon in your heart\n
+Don't let your foolishness\n
+Come and bother me again\n
+Don't tell me you love me anymore\n
+What you love is your own vanity\n
+Don't use your temptation\n
+To bother me again`,
+        cover: "/assets/images/r1.jpg",
+    },
+    {
+        title: "Don't break my heart",
+        artist: "Black Panther Band",
+        src: "/src/assets/audio/break.mp3",
+        lyrics: `Don't Break My Heart - Black Panther Band\n
+Lyrics by Dou Wei\n
+Music by Dou Wei\n
+Maybe there are too many things I don't understand\n
+Maybe it's my fault\n
+Maybe everything is slowly being missed\n
+Maybe there's no need to say anything more\n
+From the beginning\n
+You understood my heart\n
+But your heart\n
+Didn't understand my love\n
+I'm afraid that when\n
+That day comes\n
+You'll no longer care for me\n
+I'm only afraid that\n
+All of this\n
+Is just my\n
+Wishful thinking\n
+Don't break my heart\n
+Again\n
+Don't break my heart\n
+Again\n
+Don't break my heart\n
+Again\n
+Maybe there are too many things I don't understand\n
+Maybe it's my fault\n
+Maybe everything is slowly being missed\n
+Maybe there's no need to say anything more\n
+From the beginning\n
+You understood my heart\n
+But your heart\n
+Didn't understand my love\n
+I'm afraid that when\n
+That day comes\n
+You'll no longer care for me\n
+I'm only afraid that\n
+All of this\n
+Is just my\n
+Wishful thinking\n
+Don't break my heart\n
+Again\n
+Don't break my heart\n
+Again\n
+Don't break my heart\n
+Again`,
+        cover: "/assets/images/r1.jpg",
+    },
+];
+---
+
+<div class="playlist-container">
+    <div class="song-list">
+        <h2>Black Panther Play List</h2>
+        <ul id="music-list">
+            {
+                songs.map((song, index) => (
+                    <li data-index={index} class="song-item">
+                        <img
+                            src={song.cover}
+                            alt={song.title}
+                            class="cover-thumb"
+                        />
+                        <div class="info">
+                            <span class="song-title">{song.title}</span>
+                            <span class="song-artist">{song.artist}</span>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+
+    <div class="player-controls-area">
+        <div class="now-playing">
+            <img id="player-cover" src={songs[0].cover} alt="Album Cover" />
+            <div class="track-info">
+                <h3 id="player-title">{songs[0].title}</h3>
+                <p id="player-artist">{songs[0].artist}</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <audio id="audio-player" src={songs[0].src}></audio>
+
+            <div class="progress-bar-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" value="0" max="100" />
+                <span id="duration">0:00</span>
+            </div>
+
+            <div class="control-buttons">
+                <button id="prev-btn">⏮️</button>
+                <button id="play-pause-btn" class="play">▶️</button>
+                <button id="next-btn">⏭️</button>
+            </div>
+        </div>
+
+        <div class="lyrics-area">
+            <h4>Lyrics</h4>
+            <pre id="lyrics-display">{songs[0].lyrics}</pre>
+        </div>
+    </div>
+</div>
+
+<script define:vars={{ songs: songs }}>
+    const songsData = songs; // 从 define:vars 接收数据
+    const audioPlayer = document.getElementById("audio-player");
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const progressBar = document.getElementById("progress-bar");
+    const currentTimeEl = document.getElementById("current-time");
+    const durationEl = document.getElementById("duration");
+    const playerTitle = document.getElementById("player-title");
+    const playerArtist = document.getElementById("player-artist");
+    const playerCover = document.getElementById("player-cover");
+    const lyricsDisplay = document.getElementById("lyrics-display");
+    const musicList = document.getElementById("music-list");
+
+    let currentSongIndex = 0;
+    let isPlaying = false;
+
+    // --- 辅助函数 ---
+
+    function formatTime(seconds) {
+        const min = Math.floor(seconds / 60);
+        const sec = Math.floor(seconds % 60);
+        return `${min}:${sec < 10 ? "0" : ""}${sec}`;
+    }
+
+    function loadSong(index) {
+        currentSongIndex = index;
+        const song = songsData[index];
+
+        audioPlayer.src = song.src;
+        playerTitle.textContent = song.title;
+        playerArtist.textContent = song.artist;
+        playerCover.src = song.cover;
+        lyricsDisplay.textContent = song.lyrics;
+
+        // 激活列表项
+        document.querySelectorAll(".song-item").forEach((item) => {
+            item.classList.remove("active");
+        });
+        document
+            .querySelector(`.song-item[data-index="${index}"]`)
+            .classList.add("active");
+
+        progressBar.value = 0;
+        currentTimeEl.textContent = "0:00";
+    }
+
+    function togglePlayPause() {
+        if (isPlaying) {
+            audioPlayer.pause();
+            playPauseBtn.textContent = "▶️";
+            isPlaying = false;
+        } else {
+            audioPlayer.play();
+            playPauseBtn.textContent = "⏸️";
+            isPlaying = true;
+        }
+    }
+
+    function nextTrack() {
+        currentSongIndex = (currentSongIndex + 1) % songsData.length;
+        loadSong(currentSongIndex);
+        if (isPlaying) {
+            audioPlayer.play();
+        } else {
+            playPauseBtn.textContent = "▶️"; // 确保图标正确
+        }
+    }
+
+    function prevTrack() {
+        currentSongIndex =
+            (currentSongIndex - 1 + songsData.length) % songsData.length;
+        loadSong(currentSongIndex);
+        if (isPlaying) {
+            audioPlayer.play();
+        } else {
+            playPauseBtn.textContent = "▶️";
+        }
+    }
+
+    // --- 事件监听器 ---
+
+    // 播放/暂停
+    playPauseBtn.addEventListener("click", togglePlayPause);
+
+    // 上一首/下一首
+    prevBtn.addEventListener("click", prevTrack);
+    nextBtn.addEventListener("click", nextTrack);
+
+    // 歌曲列表点击
+    musicList.addEventListener("click", (e) => {
+        const item = e.target.closest(".song-item");
+        if (item) {
+            const index = parseInt(item.dataset.index);
+            if (index !== currentSongIndex) {
+                loadSong(index);
+                // 点击新歌曲后自动播放
+                audioPlayer.play();
+                playPauseBtn.textContent = "⏸️";
+                isPlaying = true;
+            } else {
+                togglePlayPause(); // 点击当前歌曲则切换播放/暂停
+            }
+        }
+    });
+
+    // 播放器加载完成时 (获取总时长)
+    audioPlayer.addEventListener("loadedmetadata", () => {
+        durationEl.textContent = formatTime(audioPlayer.duration);
+        progressBar.max = audioPlayer.duration;
+    });
+
+    // 播放中 (更新进度条和时间)
+    audioPlayer.addEventListener("timeupdate", () => {
+        const { currentTime, duration } = audioPlayer;
+        progressBar.value = currentTime;
+        currentTimeEl.textContent = formatTime(currentTime);
+
+        // 歌词滚动逻辑（更高级的同步需要专门的歌词文件格式，此处只做简单显示）
+        // 简单示例：如果歌词是逐句排列，可以根据时间高亮或滚动
+        // 歌词同步是一个复杂的话题，需要精确的时间戳，这里我们保持歌词静态显示
+    });
+
+    // 进度条拖动
+    progressBar.addEventListener("input", () => {
+        audioPlayer.currentTime = progressBar.value;
+    });
+
+    // 播放结束自动跳下一首
+    audioPlayer.addEventListener("ended", nextTrack);
+
+    // 初始化加载第一首歌曲的元数据 (确保初始显示正确)
+    loadSong(currentSongIndex);
+
+    // 强制加载一次元数据，确保 duration 在 DOMContentLoaded 后可用
+    if (audioPlayer.readyState >= 2) {
+        audioPlayer.dispatchEvent(new Event("loadedmetadata"));
+    } else {
+        audioPlayer.load(); // 强制浏览器加载
+    }
+</script>
+
+<style>
+    /* ---------------------------------
+       播放器整体布局
+       --------------------------------- */
+    .playlist-container {
+        display: flex;
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #f8f8f8;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        min-height: 600px; /* 保证高度 */
+    }
+
+    /* ---------------------------------
+       歌曲列表 (左侧)
+       --------------------------------- */
+    .song-list {
+        flex: 1;
+        padding-right: 20px;
+        border-right: 1px solid #ccc;
+        overflow-y: auto;
+    }
+    .song-list h2 {
+        color: #e25252;
+        border-bottom: 2px solid #ccc;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    #music-list {
+        list-style: none;
+        padding: 0;
+    }
+    .song-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    .song-item:hover {
+        background-color: #eee;
+    }
+    .song-item.active {
+        background-color: #e0e0e0;
+        border-left: 5px solid #e25252;
+        padding-left: 5px;
+        font-weight: bold;
+    }
+    .cover-thumb {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        margin-right: 15px;
+        border-radius: 4px;
+    }
+    .info {
+        display: flex;
+        flex-direction: column;
+    }
+    .song-title {
+        font-size: 1.1em;
+        color: #333;
+    }
+    .song-artist {
+        font-size: 0.9em;
+        color: #777;
+    }
+
+    /* ---------------------------------
+       播放器控制区 (右侧)
+       --------------------------------- */
+    .player-controls-area {
+        flex: 1.5;
+        padding-left: 40px;
+    }
+
+    /* 正在播放信息 */
+    .now-playing {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+    #player-cover {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .track-info h3 {
+        margin: 0;
+        font-size: 1.8em;
+        color: #000;
+    }
+    .track-info p {
+        margin: 5px 0 0;
+        color: #e25252;
+        font-size: 1.1em;
+    }
+
+    /* 播放控制 */
+    .progress-bar-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    #progress-bar {
+        flex-grow: 1;
+    }
+    .control-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    .control-buttons button {
+        background: none;
+        border: none;
+        font-size: 2em;
+        cursor: pointer;
+        transition: transform 0.1s;
+    }
+    .control-buttons button:active {
+        transform: scale(0.9);
+    }
+
+    /* 歌词区 */
+    .lyrics-area {
+        margin-top: 40px;
+    }
+    .lyrics-area h4 {
+        color: #e25252;
+        border-bottom: 1px solid #e25252;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+    }
+    #lyrics-display {
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 6px;
+        height: 180px;
+        overflow-y: auto;
+        white-space: pre-wrap; /* 保持换行 */
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: #444;
+    }
+</style>

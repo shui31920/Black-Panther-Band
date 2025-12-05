@@ -1,0 +1,18 @@
+---
+interface Props {
+    date: Date | string;
+}
+const { date } = Astro.props;
+const dateObject = new Date(date);
+
+const formatter = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+});
+---
+
+{/* 现在 dateObject 保证是一个 Date 对象，可以安全地调用 toISOString() */}
+<time datetime={dateObject.toISOString()}>
+    {formatter.format(dateObject)}
+</time>

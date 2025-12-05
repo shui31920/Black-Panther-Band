@@ -1,0 +1,189 @@
+---
+// Astro 组件的顶部代码块，这里不需要变量或导入
+---
+
+<header>
+    <div class="header-inner">
+        <div class="logo-area">
+            <img
+                src="/assets/images/logo.jpg"
+                alt="Black Panther Logo"
+                class="logo"
+            />
+            <span class="wz">Black Panther Band</span>
+        </div>
+
+        <nav>
+            <div class="nav_left">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/news/">News</a></li>
+                    <li><a href="/playlist/">Play List</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="slider-container">
+    <div id="slider" class="slider">
+        <img
+            src="/assets/images/banner1.jpg"
+            alt="Banner 1"
+            class="slide active"
+        />
+        <img src="/assets/images/banner2.jpg" alt="Banner 2" class="slide" />
+        <img src="/assets/images/banner3.jpg" alt="Banner 3" class="slide" />
+    </div>
+    <div class="dots-container" id="dots-container"></div>
+</div>
+
+<script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+        const slider = document.getElementById("slider");
+        const slides = document.querySelectorAll(".slide");
+        const dotsContainer = document.getElementById("dots-container");
+
+        if (!slider || slides.length === 0 || !dotsContainer) return;
+
+        let currentIndex = 0;
+        let slideInterval;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement("span");
+            dot.classList.add("dot");
+            if (index === 0) dot.classList.add("active");
+            dot.addEventListener("click", () => {
+                goToSlide(index);
+                resetInterval();
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll(".dot");
+
+        function updateSlider() {
+            const offset = -currentIndex * 100;
+            slider.style.transform = `translateX(${offset}vw)`;
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle("active", index === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlider();
+        }
+
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        startInterval();
+    });
+</script>
+
+<style is:global>
+    header {
+        background-color: #000;
+        width: 100%;
+        position: relative;
+        z-index: 1000;
+    }
+    .header-inner {
+        width: 1000px;
+        margin: 0 auto;
+        overflow: hidden;
+        padding: 0 20px;
+    }
+    .logo-area {
+        float: left;
+        display: flex;
+        align-items: center;
+        height: 94px;
+    }
+    .logo {
+        margin-right: 15px;
+        width: 80px;
+        height: auto;
+    }
+    .wz {
+        color: white;
+        font-size: 38px;
+        font-weight: 800;
+    }
+    nav {
+        float: right;
+    }
+    nav ul {
+        list-style: none;
+        padding: 0;
+    }
+    nav li {
+        float: left;
+        margin-left: 20px;
+    }
+    nav a {
+        color: #fff;
+        line-height: 94px;
+        font-size: 16px;
+        text-decoration: none;
+        display: block;
+    }
+    nav a:hover {
+        color: #52e2c0;
+    }
+
+    .slider-container {
+        width: 100%;
+        position: relative;
+        height: 50vh;
+        max-height: 500px;
+        overflow: hidden;
+    }
+    .slider {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+        width: 300vw;
+        height: 100%;
+    }
+    .slide {
+        width: 100vw;
+        height: 100%;
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    .dots-container {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+    .dot {
+        height: 10px;
+        width: 10px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .dot.active {
+        background-color: #52e2c0;
+    }
+</style>

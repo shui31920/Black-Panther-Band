@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MusicPlayer from "../components/MusicPlayer.astro";
+
+const pageTitle = "My Playlist";
+
+const playlist = [
+    { id: 1, title: "No Place to Hide", artist: "Black Panther" },
+    { id: 2, title: "Closer to Me (Kao Jin Wo)", artist: "Black Panther" },
+    { id: 3, title: "Don't Break My Heart", artist: "Black Panther" },
+    { id: 4, title: "Shining Star", artist: "Black Panther" },
+];
+---
+
+<BaseLayout title={pageTitle}>
+    <main>
+        <h1>{pageTitle}</h1>
+
+        <div class="playlist-container">
+            <button id="shuffleButton"> 🔀 Shuffle </button>
+
+            <ul id="trackList">
+                {
+                    playlist.map((track) => (
+                        <li data-id={track.id} class="track-item">
+                            {track.title} - {track.artist}
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+
+        <MusicPlayer client:load />
+    </main>
+</BaseLayout>
+
+<script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+        const shuffleButton = document.getElementById("shuffleButton");
+        const trackList = document.getElementById("trackList");
+
+        if (shuffleButton && trackList) {
+            shuffleButton.addEventListener("click", () => {
+                const tracks = Array.from(trackList.children);
+
+                for (let i = tracks.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+
+                    trackList.insertBefore(tracks[j], tracks[i]);
+
+                    const currentTracks = Array.from(trackList.children);
+
+                    trackList.insertBefore(currentTracks[i], currentTracks[j]);
+                }
+
+                alert("The list has been randomly shuffled!");
+            });
+        }
+    });
+</script>
+
+<style>
+    .playlist-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+    #shuffleButton {
+        padding: 10px 20px;
+        font-size: 1em;
+        cursor: pointer;
+        background-color: #333;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+    #shuffleButton:hover {
+        background-color: #555;
+    }
+    #trackList {
+        list-style: none;
+        padding: 0;
+    }
+    .track-item {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+    }
+    .track-item:hover {
+        background-color: #f0f0f0;
+    }
+</style>

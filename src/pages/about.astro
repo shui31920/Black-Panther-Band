@@ -1,0 +1,227 @@
+---
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const pageTitle = "About The Black Panther Band";
+---
+
+<BaseLayout title={pageTitle}>
+    <main>
+        <section class="hero-section">
+            <h1>Chinese Pop-Rock Pioneers: The Black Panther Band</h1>
+            <div class="intro-content">
+                <p>
+                    **Black Panther **, co-founded on September 1, 1987, in Beijing by Wang Wenjie, Ding Wu, and others, is a legendary Chinese mainland pop-rock band.
+                    <br><br>
+                    The band's musical style is primarily **pop rock**, and its signature melodies and powerful sound have influenced generations of Chinese music fans.
+                </p>
+                <div class="current-members">
+                    <h3>Current Lineup:</h3>
+                    <ul>
+                        <li>**Lead Vocalist:** Xiang Yahong (项亚蕻)</li>
+                        <li>**Guitarist:** Li Tong (李彤)</li>
+                        <li>**Bassist:** Wang Wenjie (王文杰)</li>
+                        <li>**Drummer:** Zhao Mingyi (赵明义)</li>
+                        <li>**Keyboardist:** Hui Peng (惠鹏)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-line"></div>
+
+        <section class="milestones-section">
+            <h2>Thirty Years of Rock 'n' Roll History</h2>
+
+            <div class="history-item reverse-layout">
+                <div class="text-content">
+                    <h3>Early Achievements and Signings (1991)</h3>
+                    <p>
+                        In 1991, the Black Panther band signed with Hong Kong's Rock Records and released their debut album, *Black Panther*. Singles from this album, such as "Don't Break My Heart" and "No Place to Hide," topped the Hong Kong radio charts for several weeks.
+
+That same year, Dou Wei, the band's key figure, left the band.
+                    </p>
+                </div>
+                <img src="/assets/images/pw3.jpg" alt="早期黑豹乐队合影" />
+            </div>
+
+            <div class="history-item">
+                <img src="/assets/images/pw1.jpg" alt="乐队现任成员" />
+                <div class="text-content">
+                    <h3>Pioneering and Touring (1993-1996)</h3>
+                    <p>
+                        Their 1993 "Piercing Operation" tour made them the first rock band to hold a concert in Lhasa, Tibet. In March 1996, they became the first Chinese rock band to hold a solo concert in Japan, solidifying their position in the Asian music scene.
+                    </p>
+                    <p>
+                       From 1993 to 2004, the band released several albums, including *Black Panther II: God of Light*, *Black Panther III: Nothingness*, *Black Panther IV*, and *Black Panther V*. *Black Panther III: Nothingness* sold 450,000 copies in less than a month after its release.
+                    </p>
+                </div>
+            </div>
+
+            <div class="history-item reverse-layout">
+                <div class="text-content">
+                    <h3>Awards and Latest News (2008-NOW)</h3>
+                    <p>
+                        In 2008, the band actively participated in charity activities such as disaster relief for the Sichuan "5.12" earthquake. Their album **Who Are We** won the Best Pop Album Award at the 9th China Golden Record Awards.
+                    </p>
+                    <p>
+                        Throughout their over 30-year music career, the Black Panther band has experienced more than ten changes in lead vocalists. In April 2023, the band officially welcomed a new lead vocalist, **Xiang Yahong**. In 2024, the band released their debut mini-album (EP), ***Smokescreen***.
+                    </p>
+                </div>
+                <img src="/assets/images/pw2.jpg" alt="黑豹乐队演出现场" />
+            </div>
+        </section>
+
+        <div class="divider-line"></div>
+
+        <section class="history-detail-section">
+            <h2>Detailed Founding History</h2>
+            <p class="detail-paragraph">
+               In 1987, Ding Wu, Li Tong, Wang Wenjie, and others, who were working in the arts troupe of a welfare factory in Beijing at the time, formed the Black Panther Band. Li Tong was the lead guitarist, Guo Chuanlin was the guitarist, Wang Wenjie was the bassist, Cheng Wei and Wang Wenfang were the drummers, and Ding Wu was the lead vocalist.
+            </p>
+            <p class="detail-paragraph">
+                In 1988, Ding Wu left the Black Panther band. In the same year, Dou Wei joined as the lead vocalist and gradually took over all the songwriting. In 1990, Zhao Mingyi joined the Black Panther band as the drummer, and Luan Shu joined as the keyboardist, forming the band's early golden lineup.
+            </p>
+        </section>
+    </main>
+</BaseLayout>
+
+<style>
+    
+        width: 100%;
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 0 20px;
+        color: #333;
+    }
+    h1 {
+        text-align: center;
+        font-size: 2.5em;
+        color: #000;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 2em;
+        color: #E25252; 
+        margin-top: 40px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .divider-line {
+        height: 2px;
+        background-color: #E25252;
+        width: 100%;
+        max-width: 800px;
+        margin: 40px auto;
+    }
+
+   
+    .hero-section {
+        background-color: #f7f7f7;
+        padding: 40px 30px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    .intro-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 20px;
+        text-align: left;
+        gap: 40px;
+    }
+    .intro-content p {
+        flex: 2;
+        font-size: 1.1em;
+        line-height: 1.8;
+    }
+    .current-members {
+        flex: 1;
+        padding: 20px;
+        border-left: 3px solid #000;
+        background-color: #fff;
+        border-radius: 4px;
+    }
+    .current-members ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 10px;
+    }
+    .current-members li {
+        margin-bottom: 8px;
+        line-height: 1.5;
+    }
+
+    
+    .milestones-section h2 {
+        color: #000;
+        border-bottom: 2px solid #E25252;
+        padding-bottom: 10px;
+        margin-bottom: 40px;
+    }
+    .history-item {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-bottom: 50px;
+    }
+    .history-item img {
+        width: 45%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        object-fit: cover;
+    }
+    .history-item .text-content {
+        width: 55%;
+    }
+    .history-item h3 {
+        font-size: 1.8em;
+        color: #000;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+    }
+    
+    
+    .reverse-layout {
+        flex-direction: row-reverse;
+    }
+
+    
+    .history-detail-section h2 {
+        color: #E25252;
+    }
+    .detail-paragraph {
+        background-color: #f7f7f7;
+        padding: 15px 25px;
+        margin-bottom: 20px;
+        border-left: 5px solid #000;
+        line-height: 1.7;
+    }
+
+    
+    @media (max-width: 768px) {
+        .intro-content {
+            flex-direction: column;
+            gap: 20px;
+        }
+        .current-members {
+            border-left: none;
+            border-top: 3px solid #000;
+            padding-top: 20px;
+        }
+        .history-item {
+            flex-direction: column; 
+            text-align: center;
+        }
+        .history-item img, .history-item .text-content {
+            width: 100%;
+        }
+        .reverse-layout {
+            flex-direction: column; 
+        .history-item h3 {
+            text-align: center;
+        }
+    }
+</style>
